@@ -1,9 +1,18 @@
 <?php
 
-include 'bash.php';
+include_once 'bash.php';
 
 $file = array_shift($argv);
 $string = array_shift($argv);
+
+if (defined('LSBP') && LSBP === true)
+{
+	$argv = [];
+	$argv[] = '/var/www/public_html/base/application/models/';
+	$argv[] = '/var/www/public_html/apps/';
+	$argv[] = '/var/www/public_html/cron/jobs/';
+	$argv[] = '/var/www/public_html/base/scripts/';
+}
 
 if (empty($argv))
 {

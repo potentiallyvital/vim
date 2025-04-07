@@ -2,4 +2,4 @@
 
 define('RECURSIVE', true);
 
-include 'lsa.php';
+include_once 'lsa.php';

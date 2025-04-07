@@ -1,6 +1,6 @@
 <?php
 
-include 'bash.php';
+include_once 'bash.php';
 
 if (!defined('RECURSIVE'))
 {

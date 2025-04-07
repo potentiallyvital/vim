@@ -3,7 +3,7 @@ HISTCONTROL=ignoreboth
 
 # go into the db
 alias db="mysql -uroot -pblink183"
-alias refresh="source ~/.bash_profile"
+alias refresh="source ~/.bashrc"
 alias gitdiff="git diff -w --ignore-blank-lines --ignore-space-change --ignore-space-at-eol"
 alias snippets="cd /var/www/staging && rm -rf snippets && git checkout snippets && chmod 777 -R snippets && chown www-data.www-data snippets"
 alias bigfiles="find . -type f -print0 | xargs -0 du -h | sort -hr | head -20"
@@ -18,6 +18,7 @@ alias lsar="php ~/lsar.php"
 alias lsam="php ~/lsam.php"
 alias lsas="php ~/lsas.php"
 alias grepr="php ~/grepr.php"
+alias grepall="php ~/grepall.php"
 
 function sql()
 {
