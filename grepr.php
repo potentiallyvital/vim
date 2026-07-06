@@ -5,13 +5,34 @@ include_once 'bash.php';
 $file = array_shift($argv);
 $string = array_shift($argv);
 
+$dir = getcwd();
+
+if (stristr($dir, 'public_html'))
+{
+	$dir = 'public_html';
+}
+elseif (stristr($dir, 'staging'))
+{
+	$dir = 'staging';
+}
+else
+{
+	$dir = '';
+	while (!in_array($dir, ['public_html','staging']))
+	{
+		$dir = readline('Dir? (public_html or staging): ');
+		$dir = trim($dir);
+		$dir = strtolower($dir);
+	}
+}
+
 if (defined('LSBP') && LSBP === true)
 {
 	$argv = [];
-	$argv[] = '/var/www/public_html/base/application/models/';
-	$argv[] = '/var/www/public_html/apps/';
-	$argv[] = '/var/www/public_html/cron/jobs/';
-	$argv[] = '/var/www/public_html/base/scripts/';
+	$argv[] = '/var/www/'.$dir.'/base/application/models/';
+	$argv[] = '/var/www/'.$dir.'/apps/';
+	$argv[] = '/var/www/'.$dir.'/cron/jobs/';
+	$argv[] = '/var/www/'.$dir.'/base/scripts/';
 }
 
 if (empty($argv))
