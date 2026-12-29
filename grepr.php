@@ -5,13 +5,13 @@ include_once 'bash.php';
 $file = array_shift($argv);
 $string = array_shift($argv);
 
-$dir = getcwd();
+$user_dir = getcwd();
 
-if (stristr($dir, 'public_html'))
+if (stristr($user_dir, 'public_html'))
 {
 	$dir = 'public_html';
 }
-elseif (stristr($dir, 'staging'))
+elseif (stristr($user_dir, 'staging'))
 {
 	$dir = 'staging';
 }
@@ -34,6 +34,8 @@ if (defined('LSBP') && LSBP === true)
 	$argv[] = '/var/www/'.$dir.'/cron/jobs/';
 	$argv[] = '/var/www/'.$dir.'/base/scripts/';
 }
+
+$is_dir = ($user_dir == '/var/www/'.$dir);
 
 if (empty($argv))
 {
@@ -71,6 +73,11 @@ foreach ($argv as $input_file)
 
                         $type = explode('.', $file);
                         $type = array_pop($type);
+
+			if ($is_dir)
+			{
+				$path = str_replace($user_dir.'/', '', $path);
+			}
 
                         $lines[$path.$file][] = color("$path/", 'GREY').color($file, $type).'   '.$contents;
                 }
