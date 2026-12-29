@@ -19,6 +19,7 @@ alias lsam="php ~/lsam.php"
 alias lsas="php ~/lsas.php"
 alias grepr="php ~/grepr.php"
 alias grepall="php ~/grepall.php"
+alias keepalive="php ~/keepalive.php"
 
 function sql()
 {
