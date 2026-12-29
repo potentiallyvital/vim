@@ -32,6 +32,7 @@ if (defined('LSBP') && LSBP === true)
 	$argv[] = '/var/www/'.$dir.'/base/application/models/';
 	$argv[] = '/var/www/'.$dir.'/apps/';
 	$argv[] = '/var/www/'.$dir.'/cron/jobs/';
+	$argv[] = '/var/www/'.$dir.'/cron/internal/';
 	$argv[] = '/var/www/'.$dir.'/base/scripts/';
 }
 
